@@ -1,0 +1,2 @@
+data/images/bus.jpg
+data/images/zidane.jpg

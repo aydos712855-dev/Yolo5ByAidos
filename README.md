@@ -113,7 +113,7 @@ The `detect.py` script runs inference on various sources. It automatically downl
 python detect.py --weights yolov5s.pt --source 0
 
 # Run inference on a local image file
-python detect.py --weights yolov5s.pt --source img.jpg
+python detect.py --weights yolov5s.pt --source zidane.jpg
 
 # Run inference on a local video file
 python detect.py --weights yolov5s.pt --source vid2.mp4 --view-img
@@ -134,7 +134,7 @@ python detect.py --weights yolov5s.pt --source list.streams
 python detect.py --weights yolov5s.pt --source 'path/to/*.jpg'
 
 # Run inference on a YouTube video URL
-python detect.py --weights yolov5s.pt --source 'https://youtu.be/LNwODJXcvt4'
+python detect.py --weights yolov5s.pt --source 'https://www.youtube.com/watch?v=fu2tfOV9vbY'
 
 # Run inference on an RTSP, RTMP, or HTTP stream
 python detect.py --weights yolov5s.pt --source 'rtsp://example.com/media.mp4'
