@@ -134,7 +134,7 @@ python detect.py --weights yolov5s.pt --source list.streams
 python detect.py --weights yolov5s.pt --source 'path/to/*.jpg'
 
 # Run inference on a YouTube video URL
-python detect.py --weights yolov5s.pt --source 'https://www.youtube.com/watch?v=fu2tfOV9vbY'
+python detect.py --weights yolov5s.pt --source https://www.youtube.com/watch?v=fu2tfOV9vbY
 
 # Run inference on an RTSP, RTMP, or HTTP stream
 python detect.py --weights yolov5s.pt --source 'rtsp://example.com/media.mp4'
