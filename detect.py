@@ -31,7 +31,6 @@ Usage - formats:
 import argparse
 import csv
 import os
-import platform
 import sys
 from glob import glob, has_magic
 from pathlib import Path
@@ -200,7 +199,7 @@ def run(
 
     # Run inference
     model.warmup(imgsz=(1 if pt or model.triton else bs, 3, *imgsz))  # warmup
-    seen, windows, dt = 0, [], (Profile(device=device), Profile(device=device), Profile(device=device))
+    seen, windows, closed_windows, dt = 0, [], set(), (Profile(device=device), Profile(device=device), Profile(device=device))
     for path, im, im0s, vid_cap, s in dataset:
         with dt[0]:
             im = torch.from_numpy(im).to(model.device)
@@ -282,13 +281,18 @@ def run(
 
             # Stream results
             im0 = annotator.result()
-            if view_img:
-                if platform.system() == "Linux" and p not in windows:
+            if view_img and p not in closed_windows:
+                win = str(p).encode("unicode_escape").decode()  # match the name used by the patched cv2.imshow
+                if p not in windows:
                     windows.append(p)
-                    cv2.namedWindow(str(p), cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO)  # allow window resize (Linux)
-                    cv2.resizeWindow(str(p), im0.shape[1], im0.shape[0])
-                cv2.imshow(str(p), im0)
-                cv2.waitKey(1)  # 1 millisecond
+                    cv2.namedWindow(win, cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO)  # allow window resize
+                    cv2.resizeWindow(win, im0.shape[1] // 2, im0.shape[0] // 3)  # open at half size
+                elif cv2.getWindowProperty(win, cv2.WND_PROP_VISIBLE) < 1:  # user closed the window
+                    closed_windows.add(p)
+                    LOGGER.info(f"Preview window closed for {p}, continuing detection without preview")
+                if p not in closed_windows:
+                    cv2.imshow(str(p), im0)
+                    cv2.waitKey(1)  # 1 millisecond
 
             # Save results (image with detections)
             if save_img:

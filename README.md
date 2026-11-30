@@ -116,7 +116,7 @@ python detect.py --weights yolov5s.pt --source 0
 python detect.py --weights yolov5s.pt --source img.jpg
 
 # Run inference on a local video file
-python detect.py --weights yolov5s.pt --source vid.mp4
+python detect.py --weights yolov5s.pt --source vid2.mp4 --view-img
 
 # Run inference on a screen capture
 python detect.py --weights yolov5s.pt --source screen
